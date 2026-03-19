@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import Dashboard from "./components/Dashboard";
+import LocalUserList from "./components/LocalUserList";
+import UserList from "./components/UserList";
+import FakePostList from "./components/FakePostList";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Dashboard />
+      <Routes>
+        <Route path="/" element={<h2>Home Page</h2>} />
+        <Route path="/local" element={<LocalUserList />} />
+        <Route path="/users" element={<UserList />} />
+        <Route path="/posts" element={<FakePostList />} />
+      </Routes>
+    </Router>
   );
 }
 
